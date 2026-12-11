@@ -1,0 +1,24 @@
+---
+import Base from "../layouts/Base.astro";
+import { actions } from "astro:actions";
+import { listSignups } from "../lib/signups";
+
+export const prerender = false;
+
+const result = Astro.getActionResult(actions.signup);
+const signups = await listSignups();
+const key = crypto.randomUUID();
+---
+<Base title="Astro action">
+  <h1>Astro action signup</h1>
+  {result?.error && <p role="status">Invalid signup: {result.error.code}</p>}
+  {result?.data && <p role="status">{result.data.replayed ? "Replayed" : "Created"} signup {result.data.id}</p>}
+  <form method="POST" action={actions.signup}>
+    <input type="hidden" name="key" value={key} />
+    <label for="name">Name</label>
+    <input id="name" name="name" maxlength="60" />
+    <button type="submit">Sign up</button>
+  </form>
+  <h2>Stored signups ({signups.length})</h2>
+  <ul>{signups.map((signup) => <li>{signup.id}: {signup.name}</li>)}</ul>
+</Base>

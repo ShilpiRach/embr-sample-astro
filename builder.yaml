@@ -4,7 +4,8 @@ components:
     platform: nodejs
     platformVersion: "22"
     path: /
+    build: npm ci && npm run build && mkdir -p "$DESTINATION_DIR/dist" && cp -R dist/. "$DESTINATION_DIR/dist/" && cp -R node_modules "$DESTINATION_DIR/dist/node_modules"
     run:
       port: 3000
-      start: npm start
+      start: HOST=0.0.0.0 node server/entry.mjs
       healthCheckPath: /api/health
