@@ -1,0 +1,13 @@
+---
+import Base from "../../layouts/Base.astro";
+
+export const prerender = true;
+
+const builtAt = new Date().toISOString();
+---
+<Base title="Prerendered guide">
+  <h1>Prerendered guide</h1>
+  <p>Built at: <code>{builtAt}</code></p>
+  <img src="/posts/cover.svg" alt="Cover" width="64" height="64" />
+  <p><a href="/posts/search?q=guide">Search posts</a></p>
+</Base>
